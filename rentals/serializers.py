@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from rest_framework import serializers
 
 from .models import Equipment, Rental
@@ -25,6 +26,15 @@ class EquipmentSerializer(serializers.ModelSerializer):
         )
 
 
+class EquipmentRateSerializer(serializers.ModelSerializer):
+    """Сериализатор изменения тарифа."""
+
+    class Meta:
+        model = Equipment
+        fields = ("id", "daily_rate")
+        read_only_fields = ("id",)
+
+
 class RentalSerializer(serializers.ModelSerializer):
     """Сериализатор аренды."""
 
@@ -36,15 +46,16 @@ class RentalSerializer(serializers.ModelSerializer):
         read_only_fields = ("id", "owner")
 
     def validate(self, attrs):
-        equipment = attrs["equipment"]
-        days = attrs["days"]
+        rental = Rental(
+            equipment=attrs["equipment"],
+            days=attrs["days"],
+        )
 
-        if days > equipment.max_days:
-            raise serializers.ValidationError({
-                "days": (
-                    f"Максимальный срок аренды: "
-                    f"{equipment.max_days} дн."
-                )
-            })
+        try:
+            rental.clean()
+        except ValidationError as error:
+            raise serializers.ValidationError(
+                error.message_dict
+            ) from error
 
         return attrs

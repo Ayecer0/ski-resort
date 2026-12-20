@@ -1,15 +1,24 @@
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import mixins, viewsets
+from rest_framework import generics, mixins, viewsets
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import (
+    AllowAny,
+    DjangoModelPermissions,
+    IsAdminUser,
+    IsAuthenticated,
+)
 from rest_framework.response import Response
 
 from .filters import EquipmentFilter
 from .models import Equipment, Rental
 from .pagination import EquipmentPagination
-from .serializers import EquipmentSerializer, RentalSerializer
+from .serializers import (
+    EquipmentSerializer,
+    EquipmentRateSerializer,
+    RentalSerializer,
+)
 
 
 class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
@@ -25,7 +34,7 @@ class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
 
     @action(methods=["GET"], detail=False, url_path="short-term")
     def short_term(self, request):
-        """Оборудование с максимальным сроком аренды до трёх дней."""
+        """Комплекты с максимальным сроком до трёх дней."""
 
         queryset = self.filter_queryset(self.get_queryset())
         queryset = queryset.filter(max_days__lte=3)
@@ -38,6 +47,16 @@ class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
 
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
+
+
+class EquipmentRateView(generics.RetrieveUpdateAPIView):
+    """Изменение тарифа администратором."""
+
+    queryset = Equipment.objects.all()
+    serializer_class = EquipmentRateSerializer
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAdminUser, DjangoModelPermissions]
+    http_method_names = ["get", "patch", "head", "options"]
 
 
 class RentalViewSet(
