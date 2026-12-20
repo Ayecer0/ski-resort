@@ -1,9 +1,9 @@
 from django.contrib import admin
 from django.db.models import Count
 from import_export.admin import ExportMixin
-from import_export.formats.base_formats import XLSX
 from simple_history.admin import SimpleHistoryAdmin
 
+from .export_formats import EquipmentXLSX
 from .models import Resort, Equipment, Rental
 from .resources import EquipmentResource
 
@@ -29,7 +29,7 @@ class EquipmentAdmin(ExportMixin, SimpleHistoryAdmin):
     """Управление оборудованием, историей и экспортом."""
 
     resource_classes = [EquipmentResource]
-    formats = [XLSX]
+    formats = [EquipmentXLSX]
     history_list_display = ["daily_rate"]
 
     list_display = (
