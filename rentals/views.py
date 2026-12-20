@@ -3,15 +3,17 @@ from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from .models import Equipment, Rental
+from .pagination import EquipmentPagination
 from .serializers import EquipmentSerializer, RentalSerializer
 
 
 class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
     """API каталога оборудования."""
 
-    queryset = Equipment.objects.select_related("resort").all()
+    queryset = Equipment.objects.select_related("resort").order_by("name", "id")
     serializer_class = EquipmentSerializer
     permission_classes = [AllowAny]
+    pagination_class = EquipmentPagination
 
 
 class RentalViewSet(
