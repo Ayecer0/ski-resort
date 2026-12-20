@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import Equipment
+from .models import Equipment, Rental
 
 
 class EquipmentSerializer(serializers.ModelSerializer):
@@ -23,3 +23,12 @@ class EquipmentSerializer(serializers.ModelSerializer):
             "daily_rate",
             "retired",
         )
+
+
+class RentalSerializer(serializers.ModelSerializer):
+    """Сериализатор аренды."""
+
+    class Meta:
+        model = Rental
+        fields = ("id", "equipment", "owner", "days")
+        read_only_fields = ("id", "owner")
