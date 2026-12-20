@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'rentals.apps.RentalsConfig',
     "django_filters",
     "simple_history",
+    "import_export",
 ]
 
 MIDDLEWARE = [

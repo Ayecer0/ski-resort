@@ -1,6 +1,11 @@
 asgiref==3.14.0
+diff-match-patch==20241021
 Django==5.2.20
 django-filter==26.2
+django-import-export==4.4.8
 django-simple-history==3.13.0
 djangorestframework==3.18.3
+et_xmlfile==2.0.0
+openpyxl==3.1.5
 sqlparse==0.6.1
+tablib==3.10.0
