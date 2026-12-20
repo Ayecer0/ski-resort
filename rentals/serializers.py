@@ -59,3 +59,13 @@ class RentalSerializer(serializers.ModelSerializer):
             ) from error
 
         return attrs
+
+
+class RentalFromEquipmentSerializer(RentalSerializer):
+    """Создание аренды оборудования, указанного в URL."""
+
+    equipment = serializers.PrimaryKeyRelatedField(read_only=True)
+
+    def validate(self, attrs):
+        attrs["equipment"] = self.context["view"].get_object()
+        return super().validate(attrs)

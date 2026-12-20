@@ -1,5 +1,5 @@
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import generics, mixins, viewsets
+from rest_framework import generics, mixins, status, viewsets
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
@@ -18,6 +18,7 @@ from .serializers import (
     EquipmentSerializer,
     EquipmentRateSerializer,
     RentalSerializer,
+    RentalFromEquipmentSerializer,
 )
 
 
@@ -47,6 +48,26 @@ class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
 
         serializer = self.get_serializer(queryset, many=True)
         return Response(serializer.data)
+
+    @action(
+        methods=["POST"],
+        detail=True,
+        url_path="create-rentals",
+        serializer_class=RentalFromEquipmentSerializer,
+        authentication_classes=[SessionAuthentication],
+        permission_classes=[IsAuthenticated],
+    )
+    def create_rentals(self, request, pk=None):
+        """Создание аренды выбранного оборудования."""
+
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(owner=request.user)
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED,
+        )
 
 
 class EquipmentRateView(generics.RetrieveUpdateAPIView):
