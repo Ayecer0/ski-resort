@@ -4,6 +4,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, mixins, status, viewsets
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.decorators import action
+from rest_framework.exceptions import ValidationError
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import (
     AllowAny,
@@ -34,6 +35,33 @@ class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
     filter_backends = [DjangoFilterBackend, SearchFilter]
     filterset_class = EquipmentFilter
     search_fields = ["name"]
+
+    def get_queryset(self):
+        """Ручная фильтрация по параметрам запроса."""
+
+        queryset = super().get_queryset()
+
+        if self.action not in ("list", "short_term"):
+            return queryset
+
+        min_days = self.request.query_params.get("min_days")
+
+        if min_days is not None:
+            try:
+                min_days = int(min_days)
+            except ValueError as exc:
+                raise ValidationError(
+                    {"min_days": "Введите целое положительное число."}
+                ) from exc
+
+            if min_days < 1:
+                raise ValidationError(
+                    {"min_days": "Значение должно быть больше нуля."}
+                )
+
+            queryset = queryset.filter(max_days__gte=min_days)
+
+        return queryset
 
     @action(methods=["GET"], detail=False, url_path="short-term")
     def short_term(self, request):
@@ -69,6 +97,23 @@ class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
         return Response(
             serializer.data,
             status=status.HTTP_201_CREATED,
+        )
+
+
+class EquipmentByResortView(generics.ListAPIView):
+    """Фильтрация оборудования по параметру URL."""
+
+    serializer_class = EquipmentSerializer
+    permission_classes = [AllowAny]
+    pagination_class = EquipmentPagination
+
+    def get_queryset(self):
+        resort_id = self.kwargs["resort_id"]
+
+        return (
+            Equipment.objects.select_related("resort")
+            .filter(resort_id=resort_id)
+            .order_by("name", "id")
         )
 
 
