@@ -1,0 +1,148 @@
+[
+{
+  "model": "rentals.resort",
+  "pk": 1,
+  "fields": {
+    "name": "Роза Хутор"
+  }
+},
+{
+  "model": "rentals.resort",
+  "pk": 2,
+  "fields": {
+    "name": "Шерегеш"
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 1,
+  "fields": {
+    "name": "Лыжи для начинающих",
+    "resort": 1,
+    "max_days": 3,
+    "kind": "ski",
+    "daily_rate": "1600.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 2,
+  "fields": {
+    "name": "Горные лыжи",
+    "resort": 1,
+    "max_days": 5,
+    "kind": "ski",
+    "daily_rate": "1800.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 3,
+  "fields": {
+    "name": "Сноуборд Burton",
+    "resort": 1,
+    "max_days": 7,
+    "kind": "snowboard",
+    "daily_rate": "2500.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 4,
+  "fields": {
+    "name": "Лыжные ботинки",
+    "resort": 1,
+    "max_days": 5,
+    "kind": "boots",
+    "daily_rate": "700.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 5,
+  "fields": {
+    "name": "Защитный шлем",
+    "resort": 1,
+    "max_days": 3,
+    "kind": "helmet",
+    "daily_rate": "400.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 6,
+  "fields": {
+    "name": "Лыжи спортивные",
+    "resort": 1,
+    "max_days": 7,
+    "kind": "ski",
+    "daily_rate": "3000.00",
+    "retired": true
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 7,
+  "fields": {
+    "name": "Лыжи для начинающих",
+    "resort": 2,
+    "max_days": 3,
+    "kind": "ski",
+    "daily_rate": "1300.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 8,
+  "fields": {
+    "name": "Сноуборд для новичков",
+    "resort": 2,
+    "max_days": 5,
+    "kind": "snowboard",
+    "daily_rate": "1700.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 9,
+  "fields": {
+    "name": "Ботинки для сноуборда",
+    "resort": 2,
+    "max_days": 7,
+    "kind": "boots",
+    "daily_rate": "800.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 10,
+  "fields": {
+    "name": "Детский шлем",
+    "resort": 2,
+    "max_days": 3,
+    "kind": "helmet",
+    "daily_rate": "350.00",
+    "retired": false
+  }
+},
+{
+  "model": "rentals.equipment",
+  "pk": 11,
+  "fields": {
+    "name": "Горные лыжи Atomic",
+    "resort": 2,
+    "max_days": 5,
+    "kind": "ski",
+    "daily_rate": "2800.00",
+    "retired": true
+  }
+}
+]
