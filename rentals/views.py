@@ -1,3 +1,5 @@
+"""Представления REST API."""
+
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, mixins, status, viewsets
 from rest_framework.authentication import SessionAuthentication
@@ -57,7 +59,7 @@ class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
         authentication_classes=[SessionAuthentication],
         permission_classes=[IsAuthenticated],
     )
-    def create_rentals(self, request, pk=None):
+    def create_rentals(self, request, **_kwargs):
         """Создание аренды выбранного оборудования."""
 
         serializer = self.get_serializer(data=request.data)

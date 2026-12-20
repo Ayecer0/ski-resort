@@ -1,3 +1,5 @@
+"""Ресурсы экспорта оборудования."""
+
 from import_export import fields, resources, widgets
 
 from .models import Equipment
@@ -35,6 +37,7 @@ class EquipmentResource(resources.ModelResource):
     status_name = fields.Field(column_name="Статус")
 
     class Meta:
+        """Параметры ресурса экспорта."""
         model = Equipment
         fields = (
             "id",
@@ -48,12 +51,15 @@ class EquipmentResource(resources.ModelResource):
         export_order = fields
 
     def dehydrate_resort_name(self, equipment):
+        """Возвращает название курорта."""
         return equipment.resort.name
 
     def dehydrate_kind_name(self, equipment):
+        """Возвращает читаемый тип оборудования."""
         return equipment.get_kind_display()
 
     def dehydrate_status_name(self, equipment):
+        """Возвращает статус оборудования."""
         if equipment.retired:
             return "Списано"
 

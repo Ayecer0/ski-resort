@@ -1,3 +1,5 @@
+"""Тесты бизнес-правил."""
+
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
@@ -44,6 +46,7 @@ class BusinessRulesTests(APITestCase):
         )
 
     def test_retired_equipment_cannot_be_rented(self):
+        """Проверяет запрет аренды списанного оборудования."""
         self.client.force_login(self.user)
 
         response = self.client.post("/api/rentals/", {
@@ -64,6 +67,7 @@ class BusinessRulesTests(APITestCase):
         self.assertEqual(Rental.objects.get().equipment, self.equipment)
 
     def test_daily_rate_must_be_positive(self):
+        """Проверяет положительный тариф."""
         self.client.force_login(self.admin)
 
         url = f"/api/admin/equipment/{self.equipment.pk}/rate/"
@@ -94,6 +98,7 @@ class BusinessRulesTests(APITestCase):
         self.assertEqual(Equipment.objects.count(), 2)
 
     def test_only_admin_can_change_rate(self):
+        """Проверяет права изменения тарифа."""
         url = f"/api/admin/equipment/{self.equipment.pk}/rate/"
 
         response = self.client.patch(url, {"daily_rate": "2000.00"})

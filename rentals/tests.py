@@ -1,3 +1,5 @@
+"""Основные тесты API аренды."""
+
 from django.contrib.auth import get_user_model
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -41,6 +43,7 @@ class RentalAPITests(APITestCase):
         )
 
     def test_create_rental(self):
+        """Проверяет успешное создание аренды."""
         self.client.force_login(self.anna)
 
         response = self.client.post("/api/rentals/", {
@@ -53,6 +56,7 @@ class RentalAPITests(APITestCase):
         self.assertEqual(Rental.objects.get().owner, self.anna)
 
     def test_invalid_rental_days(self):
+        """Проверяет ограничения срока аренды."""
         self.client.force_login(self.anna)
 
         url = "/api/rentals/"
@@ -77,6 +81,7 @@ class RentalAPITests(APITestCase):
         self.assertEqual(Rental.objects.get().days, 3)
 
     def test_guest_cannot_create_rental(self):
+        """Проверяет запрет аренды для гостя."""
         response = self.client.post("/api/rentals/", {
             "equipment": self.equipment.pk,
             "days": 2,
@@ -86,6 +91,7 @@ class RentalAPITests(APITestCase):
         self.assertEqual(Rental.objects.count(), 0)
 
     def test_user_sees_only_own_rentals(self):
+        """Проверяет разделение записей."""
         own_rental = Rental.objects.create(
             equipment=self.equipment,
             owner=self.anna,
@@ -108,6 +114,7 @@ class RentalAPITests(APITestCase):
         self.assertEqual(Rental.objects.count(), 2)
 
     def test_different_equipment_limits(self):
+        """Проверяет разные лимиты аренды."""
         self.client.force_login(self.anna)
 
         response = self.client.post("/api/rentals/", {

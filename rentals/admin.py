@@ -1,3 +1,5 @@
+"""Настройки административной панели."""
+
 from django.contrib import admin
 from django.db.models import Count
 from import_export.admin import ExportMixin
@@ -77,6 +79,7 @@ class EquipmentAdmin(ExportMixin, SimpleHistoryAdmin):
         ordering="rentals_total",
     )
     def rental_count(self, obj):
+        """Возвращает количество аренд оборудования."""
         return obj.rentals_total
 
     def get_export_queryset(self, request):

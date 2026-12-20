@@ -1,3 +1,5 @@
+"""Модели базы данных."""
+
 from decimal import Decimal
 
 from django.conf import settings
@@ -20,6 +22,7 @@ class Equipment(models.Model):
     """Оборудование для проката."""
 
     class Kind(models.TextChoices):
+        """Допустимые типы оборудования."""
         SKI = "ski", "Лыжи"
         SNOWBOARD = "snowboard", "Сноуборд"
         BOOTS = "boots", "Ботинки"

@@ -1,3 +1,5 @@
+"""Тесты дополнительных действий API."""
+
 from django.contrib.auth import get_user_model
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -34,6 +36,7 @@ class EquipmentActionsTests(APITestCase):
         )
 
     def test_short_term_action(self):
+        """Проверяет краткосрочный прокат."""
         response = self.client.get("/api/equipment/short-term/")
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
@@ -44,6 +47,7 @@ class EquipmentActionsTests(APITestCase):
         )
 
     def test_create_rental_action(self):
+        """Проверяет создание аренды через action."""
         self.client.force_login(self.user)
 
         url = f"/api/equipment/{self.short_equipment.pk}/create-rentals/"
@@ -62,6 +66,7 @@ class EquipmentActionsTests(APITestCase):
         self.assertEqual(rental.days, 2)
 
     def test_both_routes_require_login(self):
+        """Проверяет авторизацию обоих маршрутов."""
         url = f"/api/equipment/{self.short_equipment.pk}/create-rentals/"
 
         response = self.client.post(url, {"days": 2})
@@ -76,6 +81,7 @@ class EquipmentActionsTests(APITestCase):
         self.assertEqual(Rental.objects.count(), 0)
 
     def test_both_routes_validate_days(self):
+        """Проверяет общую валидацию маршрутов."""
         self.client.force_login(self.user)
 
         url = f"/api/equipment/{self.short_equipment.pk}/create-rentals/"
@@ -99,6 +105,7 @@ class EquipmentActionsTests(APITestCase):
         self.assertEqual(Rental.objects.count(), 0)
 
     def test_equipment_is_taken_from_url(self):
+        """Проверяет получение оборудования из URL."""
         self.client.force_login(self.user)
 
         url = f"/api/equipment/{self.short_equipment.pk}/create-rentals/"

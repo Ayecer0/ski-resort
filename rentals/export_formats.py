@@ -1,3 +1,5 @@
+"""Форматирование выгрузок Excel."""
+
 from io import BytesIO
 
 from import_export.formats.base_formats import XLSX

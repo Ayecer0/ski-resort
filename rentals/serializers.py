@@ -1,3 +1,5 @@
+"""Сериализация и валидация данных API."""
+
 from django.core.exceptions import ValidationError
 from rest_framework import serializers
 
