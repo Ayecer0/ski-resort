@@ -1,7 +1,9 @@
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, viewsets
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
+from .filters import EquipmentFilter
 from .models import Equipment, Rental
 from .pagination import EquipmentPagination
 from .serializers import EquipmentSerializer, RentalSerializer
@@ -14,6 +16,8 @@ class EquipmentViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = EquipmentSerializer
     permission_classes = [AllowAny]
     pagination_class = EquipmentPagination
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = EquipmentFilter
 
 
 class RentalViewSet(

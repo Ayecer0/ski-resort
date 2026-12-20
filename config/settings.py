@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rentals.apps.RentalsConfig',
+    "django_filters",
 ]
 
 MIDDLEWARE = [
