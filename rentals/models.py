@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from simple_history.models import HistoricalRecords
 
 
 class Resort(models.Model):
@@ -30,6 +31,8 @@ class Equipment(models.Model):
     kind = models.CharField(max_length=20, choices=Kind.choices)
     daily_rate = models.DecimalField(max_digits=10, decimal_places=2)
     retired = models.BooleanField(default=False)
+
+    history = HistoricalRecords()
 
     def __str__(self):
         return self.name
